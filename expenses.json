@@ -1,0 +1,12 @@
+[
+    {
+        "name": "fuel",
+        "amount": 2000.0,
+        "category": "Travel"
+    },
+    {
+        "name": "wifi",
+        "amount": 650.0,
+        "category": "billing"
+    }
+]
