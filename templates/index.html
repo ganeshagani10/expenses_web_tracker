@@ -6,12 +6,12 @@
     <style>
         body {
             font-family: Arial;
-            background-color: #4596e7;
+            background-color: #f4f6f8;
             text-align: center;
         }
 
         h1 {
-            color: #533939;
+            color: #333;
         }
 
         form {
@@ -26,14 +26,14 @@
 
         button {
             padding: 10px 20px;
-            background-color: #df5353;
+            background-color: #007BFF;
             color: white;
             border: none;
             cursor: pointer;
         }
 
         button:hover {
-            background-color: #eef2f6;
+            background-color: #0056b3;
         }
 
         ul {
@@ -42,22 +42,26 @@
         }
 
         li {
-            background: purple;
+            background: white;
             margin: 10px auto;
             padding: 10px;
-            width: 300px;
+            width: 350px;
             border-radius: 5px;
             box-shadow: 0px 0px 5px #ccc;
         }
 
         a {
-            color: rgb(253, 252, 252);
+            color: red;
             text-decoration: none;
             margin-left: 10px;
         }
 
         a:hover {
             text-decoration: underline;
+        }
+
+        .section {
+            margin-top: 30px;
         }
     </style>
 </head>
@@ -66,6 +70,7 @@
 
     <h1>💰 Expense Tracker</h1>
 
+    <!-- Add Expense Form -->
     <form method="POST">
         <input type="text" name="name" placeholder="Expense Name" required>
         <input type="number" name="amount" placeholder="Amount" required>
@@ -73,18 +78,36 @@
         <button type="submit">Add</button>
     </form>
 
-    <h2>📄 Expenses</h2>
+    <!-- Expense List -->
+    <div class="section">
+        <h2>📄 Expenses</h2>
 
-    <ul>
-        {% for exp in expenses %}
-            <li>
-                {{ exp.name }} - ₹{{ exp.amount }} ({{ exp.category }})
-                <a href="/delete/{{ loop.index0 }}">❌ Delete</a>
-            </li>
-        {% endfor %}
-    </ul>
+        <ul>
+            {% for exp in expenses %}
+                <li>
+                    {{ exp.name }} - ₹{{ exp.amount }} ({{ exp.category }}) 
+                    - 📅 {{ exp.date if exp.date else "No date" }}
+                    <a href="/delete/{{ loop.index0 }}">❌ Delete</a>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
 
-    <h3>Total: ₹{{ total }}</h3>
+    <!-- Total -->
+    <div class="section">
+        <h3>💰 Total: ₹{{ total }}</h3>
+    </div>
+
+    <!-- Monthly Report -->
+    <div class="section">
+        <h2>📊 Monthly Report</h2>
+
+        <ul>
+            {% for month, amt in monthly_summary.items() %}
+                <li>{{ month }} → ₹{{ amt }}</li>
+            {% endfor %}
+        </ul>
+    </div>
 
 </body>
 </html>

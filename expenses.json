@@ -1,12 +1,14 @@
 [
     {
-        "name": "fuel",
-        "amount": 2000.0,
-        "category": "Travel"
+        "name": "food",
+        "amount": 500.0,
+        "category": "food",
+        "date": "2026-04-13"
     },
     {
-        "name": "wifi",
-        "amount": 650.0,
-        "category": "billing"
+        "name": "fuel",
+        "amount": 2650.0,
+        "category": "travel",
+        "date": "2026-04-13"
     }
 ]
